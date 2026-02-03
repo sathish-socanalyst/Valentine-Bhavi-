@@ -45,12 +45,18 @@
     border: none;
     cursor: pointer;
   }
-  #yesBtn { background: #ff4d6d; color: white; }
+  #yesBtn { 
+    background: #ff4d6d; 
+    color: white; 
+    z-index: 1001; 
+    position: relative;
+  }
   #noBtn {
     background: #fff;
     color: #ff4d6d;
     border: 2px solid #ff4d6d;
     position: absolute;
+    z-index: 1002;
   }
 </style>
 </head>
@@ -81,7 +87,7 @@
 <script>
   // Initialize EmailJS
   (function(){
-    emailjs.init("0ILO30Hl285RSHccS"); // replace with your Public Key
+    emailjs.init("0ILO30Hl285RSHccS"); // your public key
   })();
 
   function showPopup() {
@@ -107,7 +113,7 @@ Every moment with you is a new beginning full of love and laughter.
 
 Here’s to us, to smiles, and to all the memories we’ll create together. 🌹
 
-🎉 With all my love, Sathish🌹
+🎉 With all my love, Sathish🌹`
     })
     .then(function(response) {
       console.log("SUCCESS!", response.status, response.text);
