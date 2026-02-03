@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bhavi, will you be my Valentine?</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background: #ffe6e6;
+  }
+  section {
+    padding: 100px 20px;
+  }
+  h1 {
+    font-size: 2.5em;
+    color: #ff4d6d;
+  }
+  p {
+    font-size: 1.2em;
+    margin: 20px auto;
+    max-width: 600px;
+    color: #333;
+  }
+  #popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff0f5;
+    border: 3px solid #ff4d6d;
+    padding: 40px;
+    display: none;
+    border-radius: 20px;
+    z-index: 1000;
+  }
+  #popup button {
+    padding: 10px 20px;
+    font-size: 1em;
+    margin: 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  #yesBtn { background: #ff4d6d; color: white; }
+  #noBtn {
+    background: #fff;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Bhavi… Will you be my Valentine?</h1>
+  <p>Scroll down to answer 💌</p>
+</section>
+
+<section>
+  <p>"Love is not finding someone to live with. It’s finding someone you can’t live without."</p>
+  <p>"If I had a flower for every time I thought of you, I could walk in my garden forever."</p>
+  <p>"You don’t cross my mind — you live in it."</p>
+  <button onclick="showPopup()">Answer Now ❤️</button>
+</section>
+
+<div id="popup">
+  <h2>So… what’s your answer?</h2>
+  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+  <button id="noBtn" onclick="moveNo()">No 😢</button>
+</div>
+
+<!-- Confetti and EmailJS scripts -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  // Initialize EmailJS
+  (function(){
+    emailjs.init("0ILO30Hl285RSHccS"); // replace with your Public Key
+  })();
+
+  function showPopup() {
+    document.getElementById('popup').style.display = 'block';
+  }
+
+  // Yes button: confetti + send romantic email
+  function yesClicked() {
+    // Confetti
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+
+    // Send email
+    emailjs.send("service_8mf7mrt", "template_7xng9lh", {
+      to_name: "You",
+      message: `💖 Bhavi clicked YES on your Valentine page! 💖
+
+My heart just skipped a beat! Thank you for making this day unforgettable. 
+Every moment with you is a new beginning full of love and laughter.
+
+Here’s to us, to smiles, and to all the memories we’ll create together. 🌹
+
+🎉 With all my love, Sathish🌹
+    })
+    .then(function(response) {
+      console.log("SUCCESS!", response.status, response.text);
+    }, function(error) {
+      console.log("FAILED...", error);
+    });
+  }
+
+  // Moving No button
+  const noBtn = document.getElementById('noBtn');
+  const positions = [
+    {top: '20%', left: '20%'},
+    {top: '20%', left: '70%'},
+    {top: '50%', left: '10%'},
+    {top: '50%', left: '70%'},
+    {top: '70%', left: '20%'},
+    {top: '70%', left: '50%'},
+    {top: '40%', left: '40%'}
+  ];
+  let index = 0;
+
+  function moveNo() {
+    noBtn.style.top = positions[index].top;
+    noBtn.style.left = positions[index].left;
+    index = (index + 1) % positions.length;
+  }
+</script>
+
+</body>
+</html>
